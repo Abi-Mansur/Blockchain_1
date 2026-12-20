@@ -45,3 +45,13 @@ def sha256(data):
     bit_length = len(message) * 8
 
     
+    message.append(0x80)
+
+    while len(message) % 64 != 56:
+        message.append(0)
+
+    message += bit_length.to_bytes(8, "big")
+
+    h = INITIAL.copy()
+
+    
