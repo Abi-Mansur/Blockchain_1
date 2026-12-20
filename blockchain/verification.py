@@ -38,4 +38,20 @@ def verify_chain(blocks):
 
             return False, f"Block {index}: invalid records"
 
+        if calculated_root != header.get("merkle_root"):
+
+            return False, f"Block {index}: wrong Merkle root"
+
         
+        calculated_hash = calculate_block_hash(header)
+
+        if calculated_hash != block.get("hash"):
+
+            return False, f"Block {index}: wrong block hash"
+
+    
+        if index > 0 and not calculated_hash.startswith("00"):
+
+            return False, f"Block {index}: Proof of Work is invalid"
+
+    return True, "Blockchain is valid"
