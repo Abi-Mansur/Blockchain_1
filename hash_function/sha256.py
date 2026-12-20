@@ -44,7 +44,7 @@ def sha256(data):
 
     bit_length = len(message) * 8
 
-    
+
     message.append(0x80)
 
     while len(message) % 64 != 56:
@@ -55,3 +55,83 @@ def sha256(data):
     h = INITIAL.copy()
 
     
+    for offset in range(0, len(message), 64):
+
+        chunk = message[offset:offset + 64]
+
+        w = [
+            int.from_bytes(chunk[i:i + 4], "big")
+            for i in range(0, 64, 4)
+        ]
+
+        for i in range(16, 64):
+
+            s0 = (
+                _rotr(w[i - 15], 7)
+                ^ _rotr(w[i - 15], 18)
+                ^ (w[i - 15] >> 3)
+            )
+
+            s1 = (
+                _rotr(w[i - 2], 17)
+                ^ _rotr(w[i - 2], 19)
+                ^ (w[i - 2] >> 10)
+            )
+
+            w.append(
+                (w[i - 16] + s0 + w[i - 7] + s1) & MASK
+            )
+
+        a, b, c, d, e, f, g, hh = h
+
+        
+        for i in range(64):
+
+            big1 = (
+                _rotr(e, 6)
+                ^ _rotr(e, 11)
+                ^ _rotr(e, 25)
+            )
+
+            choice = (e & f) ^ ((~e) & g)
+
+            temp1 = (
+                hh + big1 + choice + K[i] + w[i]
+            ) & MASK
+
+            big0 = (
+                _rotr(a, 2)
+                ^ _rotr(a, 13)
+                ^ _rotr(a, 22)
+            )
+
+            majority = (
+                (a & b) ^ (a & c) ^ (b & c)
+            )
+
+            temp2 = (big0 + majority) & MASK
+
+            hh, g, f, e, d, c, b, a = (
+                g, f, e,
+                (d + temp1) & MASK,
+                c, b, a,
+                (temp1 + temp2) & MASK
+            )
+
+        h = [
+            (x + y) & MASK
+            for x, y in zip(
+                h,
+                [a, b, c, d, e, f, g, hh]
+            )
+        ]
+
+    return "".join(f"{word:08x}" for word in h)
+
+
+def changed_bits(hex_a, hex_b):
+
+    return sum(
+        (int(x, 16) ^ int(y, 16)).bit_count()
+        for x, y in zip(hex_a, hex_b)
+    )
