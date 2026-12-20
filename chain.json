@@ -1,0 +1,35 @@
+{
+  "blocks": [
+    {
+      "header": {
+        "index": 0,
+        "timestamp": "2026-12-20T14:18:17.105210+00:00",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "merkle_root": "4e17811011ec217ac84a9e037a82758a7de318342886a88a37ebabf90f52af73",
+        "miner": "System",
+        "nonce": 0
+      },
+      "records": [
+        "Genesis block"
+      ],
+      "hash": "b1be19453864b511c420b8c63fb0fe7f0566f12faed4720ddc7b8acf5cda31ab"
+    },
+    {
+      "header": {
+        "index": 1,
+        "timestamp": "2026-12-20T14:19:41.425464+00:00",
+        "previous_hash": "b1be19453864b511c420b8c63fb0fe7f0566f12faed4720ddc7b8acf5cda31ab",
+        "merkle_root": "e58abe91099effb003d3286ff5f695c87ae3b50f579f81e891205cc3a57dd462",
+        "miner": "mansur",
+        "nonce": 567
+      },
+      "records": [
+        "reward -> mansur: 50",
+        "mansur -> bob: 30",
+        "bek -> fog: 80"
+      ],
+      "hash": "00424dd4598e956067f0ac274eb545cf9a82a75ca59aeaf2cc60a9eb1f6523e7"
+    }
+  ],
+  "pending": []
+}
