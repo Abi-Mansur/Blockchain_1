@@ -30,3 +30,18 @@ MASK = 0xffffffff
 
 def _rotr(value, amount):
     return ((value >> amount) | (value << (32 - amount))) & MASK
+
+
+def sha256(data):
+
+    if isinstance(data, str):
+        data = data.encode("utf-8")
+
+    elif not isinstance(data, (bytes, bytearray)):
+        raise TypeError("sha256 expects str or bytes")
+
+    message = bytearray(data)
+
+    bit_length = len(message) * 8
+
+    
