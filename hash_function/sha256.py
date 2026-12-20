@@ -23,3 +23,10 @@ INITIAL = [
     0x510e527f, 0x9b05688c,
     0x1f83d9ab, 0x5be0cd19
 ]
+
+
+MASK = 0xffffffff
+
+
+def _rotr(value, amount):
+    return ((value >> amount) | (value << (32 - amount))) & MASK
