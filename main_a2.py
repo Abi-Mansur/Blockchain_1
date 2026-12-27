@@ -203,3 +203,68 @@ def find_tx_by_id(state, query_id):
             return tx, None, "waiting"
     return None, None, None
 
+
+def main():
+    parser = argparse.ArgumentParser(description="Assignment 2 PoS Blockchain Console Client")
+    parser.add_argument("--chain", default=str(CHAIN_FILE), help="Path to blockchain JSON file")
+    parser.add_argument("--wallet", default=str(DEFAULT_WALLET_FILE), help="Path to wallet JSON file")
+    args = parser.parse_args()
+    chain_path = Path(args.chain)
+    wallet_path = Path(args.wallet)
+
+    while True:
+        state = load_state(chain_path, wallet_path)
+        wallet = load_wallet(wallet_path)
+        show_menu(chain_path, wallet_path, state)
+        choice = input("Choose option: ").strip()
+
+        if choice == "1":
+            name = input("Enter new account name (e.g. Alice): ").strip()
+            try:
+                acc = create_account(name, wallet_path)
+                faucet_tx = create_faucet_tx(acc["address"])
+                state = load_state(chain_path, wallet_path)
+                state["pending"].append(faucet_tx)
+                save_state(state, chain_path)
+                print(f"Created account {acc['name']} ({short_address(acc['address'])}). Faucet (+100) added to waiting list.")
+            except ValueError as err:
+                print(f"Error: {err}")
+
+        elif choice == "2":
+            utxo_set = build_utxo_set(state["blocks"])
+            show_accounts(wallet, utxo_set)
+
+        elif choice == "3":
+            ident = input("Account name or full address: ").strip()
+            addr = resolve_address(wallet, ident)
+            if not addr:
+                print("Account not found.")
+            else:
+                show_account_history(state["blocks"], state["pending"], wallet, addr)
+
+        elif choice == "4":
+            sender_id = input("Sender account name: ").strip()
+            receiver_id = input("Receiver account name or address: ").strip()
+            raw_amount = input("Amount (whole number): ").strip()
+            note = input(f"Note (default '{SAMPLE_NOTE}'): ").strip() or SAMPLE_NOTE
+            sender_addr = resolve_address(wallet, sender_id)
+            receiver_addr = resolve_address(wallet, receiver_id)
+            sender_priv = get_private_key(wallet, sender_addr) if sender_addr else None
+            if not sender_priv:
+                print("Rejected: sender private key not found in this wallet.")
+            elif not receiver_addr:
+                print("Rejected: receiver address not found.")
+            else:
+                try:
+                    amount = int(raw_amount)
+                except ValueError:
+                    print("Rejected: an amount is zero, negative or not a whole number")
+                    continue
+                utxo_set = build_utxo_set(state["blocks"])
+                tx, msg = create_transfer_tx(utxo_set, state["pending"], sender_addr, sender_priv, receiver_addr, amount, note)
+                if tx:
+                    state["pending"].append(tx)
+                    save_state(state, chain_path)
+                    print(f"Transfer added to waiting list. tx_id: {tx['id']}")
+                else:
+                    print(msg)
