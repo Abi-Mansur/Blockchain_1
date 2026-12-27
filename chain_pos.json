@@ -1,0 +1,272 @@
+{
+  "blocks": [
+    {
+      "header": {
+        "index": 0,
+        "timestamp": "2026-12-27T17:54:57.251865+00:00",
+        "previous_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "merkle_root": "6baa1dd6d81f06e4eda1756f4fa450e92809b4ebcab7ddbaed2166807a59f832",
+        "validator": null,
+        "signature": null
+      },
+      "transactions": [
+        {
+          "type": "genesis",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+              "amount": 50,
+              "locked": true
+            }
+          ],
+          "note": "genesis stake",
+          "timestamp": "2026-12-27T17:54:57.250395+00:00",
+          "id": "37efa67a9f802a878445a50f038edc3d6a0bc341a3911decdb6cf6d5012aafd8"
+        }
+      ],
+      "hash": "6d7f6b0852859a9a2f7efa2b531e455f4ab7ae4d79cb01aba225178efaa25a2b"
+    },
+    {
+      "header": {
+        "index": 1,
+        "timestamp": "2026-12-27T17:56:01.475619+00:00",
+        "previous_hash": "6d7f6b0852859a9a2f7efa2b531e455f4ab7ae4d79cb01aba225178efaa25a2b",
+        "merkle_root": "7fe03bcc2117bbf22e9f555bb018744a3c5a211e4e52191d77d3ed5c8e685fc8",
+        "validator": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+        "signature": "5d9b893b1d2215a0c7515ac8f11be9647212f10ea791bd0f8f531814a52087b2ccef11c0a02ce327a6ccbc745177edc2ef9d9d58f6490231aa6916db41d34014"
+      },
+      "transactions": [
+        {
+          "type": "reward",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+              "amount": 10,
+              "locked": false
+            }
+          ],
+          "note": "block reward",
+          "timestamp": "2026-12-27T17:56:01.471943+00:00",
+          "id": "d5ee8690780a042a34262b203c49cc5df94514375f868d3568d77c484a1391d0"
+        },
+        {
+          "type": "faucet",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:9da40959a359edd335228f69598c8e8f7ec8f25f406d5e3476f5affdfa52ff2ade42c642918562b1f714ff29c742f5d2dbbfb26f8c9b404debd6d68f17a4401b",
+              "amount": 100,
+              "locked": false
+            }
+          ],
+          "note": "faucet",
+          "timestamp": "2026-12-27T17:55:39.824955+00:00",
+          "id": "a0fcc862d31a58ad4b7bce6e1ba20a2e08d5f360a72e4fe0d82945af43e97add"
+        },
+        {
+          "type": "faucet",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:b723eff40cb3e2b8f2c029e65d1af9ed3f43875a053d4c37e645194b3d899e41238bef5e9de9ee6154cb67ea559142c62420c0b57d4eb44a44ff3ac4dba8da75",
+              "amount": 100,
+              "locked": false
+            }
+          ],
+          "note": "faucet",
+          "timestamp": "2026-12-27T17:55:54.519125+00:00",
+          "id": "9f658260f916be11d755cd204cbd3c791cc42e185ed09a1e83f1c6eb5670bbbb"
+        }
+      ],
+      "hash": "a90cba06c8a6d1e7033f9e4f615407d7ed1ea0cf72c2dad1bfb0a763a89e8047"
+    },
+    {
+      "header": {
+        "index": 2,
+        "timestamp": "2026-12-27T17:57:14.194585+00:00",
+        "previous_hash": "a90cba06c8a6d1e7033f9e4f615407d7ed1ea0cf72c2dad1bfb0a763a89e8047",
+        "merkle_root": "cabf6144056a5cf18edb4fe6f59baaf533de89a381da6d6c69a44c7e94cc2f77",
+        "validator": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+        "signature": "5c7f033f414b63f97b8cdf90224c58a132321fccb070bb6cce9286b23e54229e3f9f686b05f575a2ef5900c39a77e6ecaa9ddaf80495b1ff250315a317f79148"
+      },
+      "transactions": [
+        {
+          "type": "reward",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+              "amount": 10,
+              "locked": false
+            }
+          ],
+          "note": "block reward",
+          "timestamp": "2026-12-27T17:57:14.191125+00:00",
+          "id": "e931811cb7fec04a73c0978da212aad7853cd44e231d039382093e33e738d077"
+        },
+        {
+          "type": "transfer",
+          "inputs": [
+            {
+              "tx_id": "a0fcc862d31a58ad4b7bce6e1ba20a2e08d5f360a72e4fe0d82945af43e97add",
+              "output_index": 0,
+              "signature": "2178dc225cf1dfe5a68f2def4f0d05271734d418df58af0ae574a880403cb12a6f0ffe3a7f20d1f95d3d017b9131a797eff07b61ff8eb25da8b22d940f65ae2a"
+            }
+          ],
+          "outputs": [
+            {
+              "address": "10001:b723eff40cb3e2b8f2c029e65d1af9ed3f43875a053d4c37e645194b3d899e41238bef5e9de9ee6154cb67ea559142c62420c0b57d4eb44a44ff3ac4dba8da75",
+              "amount": 30,
+              "locked": false
+            },
+            {
+              "address": "10001:9da40959a359edd335228f69598c8e8f7ec8f25f406d5e3476f5affdfa52ff2ade42c642918562b1f714ff29c742f5d2dbbfb26f8c9b404debd6d68f17a4401b",
+              "amount": 70,
+              "locked": false
+            }
+          ],
+          "note": "money",
+          "timestamp": "2026-12-27T17:56:58.028845+00:00",
+          "id": "649b63ee70f11e9e6ea0f17a87b1e608a1f74eb18a3addf4be3a63920f1117b7"
+        }
+      ],
+      "hash": "be01b57c0f53ead845fb3da6a2cc4c60de59ee9f82051c133c2dc4e71e9b3777"
+    },
+    {
+      "header": {
+        "index": 3,
+        "timestamp": "2026-12-27T17:58:32.272519+00:00",
+        "previous_hash": "be01b57c0f53ead845fb3da6a2cc4c60de59ee9f82051c133c2dc4e71e9b3777",
+        "merkle_root": "d3354eeb55185c40977709e52ff696572d90d5d1ffbda114c6022d409e17d0bd",
+        "validator": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+        "signature": "47531c77fccbcac43848bc765cc1b0abbffb5c1eeaf24c2b4fb9c1faffddb4a50ace19f47cee6adbe9927106767c5174135fbbd72fe23e42053dbc79caacbf30"
+      },
+      "transactions": [
+        {
+          "type": "reward",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+              "amount": 10,
+              "locked": false
+            }
+          ],
+          "note": "block reward",
+          "timestamp": "2026-12-27T17:58:32.267285+00:00",
+          "id": "f4c516ac5e309a19d48ff6720ec0cbcc7cae548e594f900b5d9bc33263c1d123"
+        },
+        {
+          "type": "stake",
+          "inputs": [
+            {
+              "tx_id": "649b63ee70f11e9e6ea0f17a87b1e608a1f74eb18a3addf4be3a63920f1117b7",
+              "output_index": 1,
+              "signature": "f9a479a4cff59e50632a779d75e045002d80b438edca4cf8b5f21f45058ded8d349ec251aaa6f135dc7e8e9b7b91a5cd8bb6a1427dc681d10dcb2fb3d5c48cc"
+            }
+          ],
+          "outputs": [
+            {
+              "address": "10001:9da40959a359edd335228f69598c8e8f7ec8f25f406d5e3476f5affdfa52ff2ade42c642918562b1f714ff29c742f5d2dbbfb26f8c9b404debd6d68f17a4401b",
+              "amount": 50,
+              "locked": true
+            },
+            {
+              "address": "10001:9da40959a359edd335228f69598c8e8f7ec8f25f406d5e3476f5affdfa52ff2ade42c642918562b1f714ff29c742f5d2dbbfb26f8c9b404debd6d68f17a4401b",
+              "amount": 20,
+              "locked": false
+            }
+          ],
+          "note": "sample",
+          "timestamp": "2026-12-27T17:58:08.803132+00:00",
+          "id": "0c51308981ca5720f26375854005c3fecf27db3530cfe1da0720d68705d498e9"
+        }
+      ],
+      "hash": "45069658b3839d2de4debbb632c100838f7c42d299f3e92cb007606019b2ffb0"
+    },
+    {
+      "header": {
+        "index": 4,
+        "timestamp": "2026-12-27T17:58:46.929255+00:00",
+        "previous_hash": "45069658b3839d2de4debbb632c100838f7c42d299f3e92cb007606019b2ffb0",
+        "merkle_root": "e58f53cbedc20bc4541995f87e27aa7c7345cd1ebd478c14335a5861ba2138c7",
+        "validator": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+        "signature": "1a3a718da5a8d21a942eba361e770f328ff18fc4c4eb1700a1a50248efbdbf28f0538b856a3c240c7c46bd2eb4a062683e766000df7de7425a56e65233416e58"
+      },
+      "transactions": [
+        {
+          "type": "reward",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+              "amount": 10,
+              "locked": false
+            }
+          ],
+          "note": "block reward",
+          "timestamp": "2026-12-27T17:58:46.927738+00:00",
+          "id": "a48179317b02b5ec66c6e6afe54651cb0993386ad7050aacab258d04764190ce"
+        }
+      ],
+      "hash": "90c02cacfc81f337538c126c4423defae5759d9a37a9d2ca597d626848d9691b"
+    },
+    {
+      "header": {
+        "index": 5,
+        "timestamp": "2026-12-27T17:58:47.531661+00:00",
+        "previous_hash": "90c02cacfc81f337538c126c4423defae5759d9a37a9d2ca597d626848d9691b",
+        "merkle_root": "1bd7c0bd27bef128b67c1e7c800976a912a8849f0514a8c4fccd88fc27dd381a",
+        "validator": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+        "signature": "c65d6bffca337247c0daed508f0fb9a3287f56d6f476f02460ab7108815a67131e1f4b5b5b18d69eb5389e91a0cb296f97562d4850115a29c95844d9a5dec8d2"
+      },
+      "transactions": [
+        {
+          "type": "reward",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:ce67859bbd4da184aabb61638bc98fcddbf5fe2bd3e923a96ab6b067bef87a3bf518d56d6498cd294830c84ba58803d3d3c402b158b55f567a75a70d8e9d04f7",
+              "amount": 10,
+              "locked": false
+            }
+          ],
+          "note": "block reward",
+          "timestamp": "2026-12-27T17:58:47.530059+00:00",
+          "id": "d5236f789b8b8bf6c4bc056539838a15ceb3d58bc51ef93aba5e7bc2ba486ee6"
+        }
+      ],
+      "hash": "a1f2cdaade2db94ca8881fe17e86c70dba231bd43faf6661d09c4c68571f7b14"
+    },
+    {
+      "header": {
+        "index": 6,
+        "timestamp": "2026-12-27T17:58:48.158410+00:00",
+        "previous_hash": "a1f2cdaade2db94ca8881fe17e86c70dba231bd43faf6661d09c4c68571f7b14",
+        "merkle_root": "ff25a421c9753b612d372564604cc52a754f1d130807d13a2c7c25cb4e8f5c3c",
+        "validator": "10001:9da40959a359edd335228f69598c8e8f7ec8f25f406d5e3476f5affdfa52ff2ade42c642918562b1f714ff29c742f5d2dbbfb26f8c9b404debd6d68f17a4401b",
+        "signature": "15a821bb3816cb54a9b26869a9aa7080d1ac05dc138577b74b608307b7b1ec192699ebb5381a39655fd49392e47917259bf15dc6c165b057acca3dfd4d9c68c"
+      },
+      "transactions": [
+        {
+          "type": "reward",
+          "inputs": [],
+          "outputs": [
+            {
+              "address": "10001:9da40959a359edd335228f69598c8e8f7ec8f25f406d5e3476f5affdfa52ff2ade42c642918562b1f714ff29c742f5d2dbbfb26f8c9b404debd6d68f17a4401b",
+              "amount": 10,
+              "locked": false
+            }
+          ],
+          "note": "block reward",
+          "timestamp": "2026-12-27T17:58:48.157557+00:00",
+          "id": "6fe73059efc154396d148b8bb229b4250d1c617338b238733bd449ac07f29b5c"
+        }
+      ],
+      "hash": "15be6f45e6f6402903fa32ee877a2557d87d0b0baebf76ac99b6aee985f106b6"
+    }
+  ],
+  "pending": []
+}
