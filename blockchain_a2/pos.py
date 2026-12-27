@@ -66,3 +66,45 @@ def create_genesis_block(starting_validator_address):
     }
 
 
+def create_block(state, wallet):
+    blocks = state["blocks"]
+    previous_block = blocks[-1]
+    next_index = len(blocks)
+    utxo_before = build_utxo_set(blocks)
+    try:
+        chosen_addr = choose_validator(previous_block["hash"], next_index, utxo_before)
+    except ValueError as err:
+        return None, str(err)
+    private_key = get_private_key(wallet, chosen_addr)
+    if not private_key:
+        label = format_label(wallet, chosen_addr)
+        return None, f"Cannot create block #{next_index}: it is {label}'s turn, and this wallet does not have the private key"
+    reward_tx = create_reward_tx(chosen_addr)
+    working_utxo = dict(utxo_before)
+    accepted_txs = [reward_tx]
+    rejected_pending = []
+    for pending_tx in state.get("pending", []):
+        ok, _ = validate_transaction(pending_tx, working_utxo, None, True)
+        if ok and pending_tx.get("type") not in ("genesis", "reward"):
+            apply_tx_to_utxo(working_utxo, pending_tx)
+            accepted_txs.append(pending_tx)
+        else:
+            rejected_pending.append(pending_tx)
+    records = [canonical_json(tx) for tx in accepted_txs]
+    header = {
+        "index": next_index,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "previous_hash": previous_block["hash"],
+        "merkle_root": merkle_root(records),
+        "validator": chosen_addr,
+    }
+    block_hash = calculate_pos_block_hash(header)
+    header["signature"] = sign(block_hash, private_key)
+    block = {
+        "header": header,
+        "transactions": accepted_txs,
+        "hash": block_hash,
+    }
+    blocks.append(block)
+    state["pending"] = rejected_pending
+    return block, "ok"
