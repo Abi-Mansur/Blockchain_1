@@ -105,3 +105,28 @@ def calculate_balance(utxo_set, address):
     return available, locked
 
 
+def list_accounts_balances(wallet, utxo_set):
+    rows = []
+    seen = set()
+    for name, data in wallet.get("accounts", {}).items():
+        addr = data["address"]
+        seen.add(addr)
+        avail, locked = calculate_balance(utxo_set, addr)
+        rows.append({
+            "name": name,
+            "address": addr,
+            "available": avail,
+            "locked": locked,
+            "in_wallet": True,
+        })
+    extra_addrs = sorted({u["address"] for u in utxo_set.values()} - seen)
+    for addr in extra_addrs:
+        avail, locked = calculate_balance(utxo_set, addr)
+        rows.append({
+            "name": short_address(addr),
+            "address": addr,
+            "available": avail,
+            "locked": locked,
+            "in_wallet": False,
+        })
+    return rows
