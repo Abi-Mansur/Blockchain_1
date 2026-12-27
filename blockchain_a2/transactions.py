@@ -263,3 +263,49 @@ def create_transfer_tx(utxo_set, pending, sender_address, sender_private_key, re
     return tx, "ok"
 
 
+def create_stake_tx(utxo_set, pending, owner_address, owner_private_key, amount, note=SAMPLE_NOTE):
+    if not is_positive_whole_number(amount):
+        return None, "Rejected: an amount is zero, negative or not a whole number"
+    selected, total = select_utxos(utxo_set, pending, owner_address, amount, False)
+    if total < amount:
+        return None, f"Rejected: insufficient available balance to stake ({total} available, tried to stake {amount})"
+    outputs = [{"address": owner_address, "amount": amount, "locked": True}]
+    change = total - amount
+    if change > 0:
+        outputs.append({"address": owner_address, "amount": change, "locked": False})
+    tx = {
+        "type": "stake",
+        "inputs": [{"tx_id": tid, "output_index": idx, "signature": ""} for tid, idx, _ in selected],
+        "outputs": outputs,
+        "note": note,
+        "timestamp": now_iso(),
+    }
+    sign_tx_inputs(tx, owner_private_key)
+    ok, reason = validate_transaction(tx, utxo_set, pending, False, owner_address)
+    if not ok:
+        return None, f"Rejected: {reason}"
+    return tx, "ok"
+
+
+def create_unstake_tx(utxo_set, pending, owner_address, owner_private_key, amount, note=SAMPLE_NOTE):
+    if not is_positive_whole_number(amount):
+        return None, "Rejected: an amount is zero, negative or not a whole number"
+    selected, total = select_utxos(utxo_set, pending, owner_address, amount, True)
+    if total < amount:
+        return None, f"Rejected: insufficient locked coins ({total} locked, tried to unstake {amount})"
+    outputs = [{"address": owner_address, "amount": amount, "locked": False}]
+    change = total - amount
+    if change > 0:
+        outputs.append({"address": owner_address, "amount": change, "locked": True})
+    tx = {
+        "type": "unstake",
+        "inputs": [{"tx_id": tid, "output_index": idx, "signature": ""} for tid, idx, _ in selected],
+        "outputs": outputs,
+        "note": note,
+        "timestamp": now_iso(),
+    }
+    sign_tx_inputs(tx, owner_private_key)
+    ok, reason = validate_transaction(tx, utxo_set, pending, False, owner_address)
+    if not ok:
+        return None, f"Rejected: {reason}"
+    return tx, "ok"
