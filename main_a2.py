@@ -268,3 +268,111 @@ def main():
                     print(f"Transfer added to waiting list. tx_id: {tx['id']}")
                 else:
                     print(msg)
+
+        elif choice == "5":
+            owner_id = input("Account name to stake from: ").strip()
+            raw_amount = input("Amount to stake: ").strip()
+            owner_addr = resolve_address(wallet, owner_id)
+            owner_priv = get_private_key(wallet, owner_addr) if owner_addr else None
+            if not owner_priv:
+                print("Rejected: private key not found in this wallet.")
+            else:
+                try:
+                    amount = int(raw_amount)
+                except ValueError:
+                    print("Rejected: an amount is zero, negative or not a whole number")
+                    continue
+                utxo_set = build_utxo_set(state["blocks"])
+                tx, msg = create_stake_tx(utxo_set, state["pending"], owner_addr, owner_priv, amount)
+                if tx:
+                    state["pending"].append(tx)
+                    save_state(state, chain_path)
+                    print(f"Stake added to waiting list. tx_id: {tx['id']}")
+                else:
+                    print(msg)
+
+        elif choice == "6":
+            owner_id = input("Account name to unstake from: ").strip()
+            raw_amount = input("Amount to unstake: ").strip()
+            owner_addr = resolve_address(wallet, owner_id)
+            owner_priv = get_private_key(wallet, owner_addr) if owner_addr else None
+            if not owner_priv:
+                print("Rejected: private key not found in this wallet.")
+            else:
+                try:
+                    amount = int(raw_amount)
+                except ValueError:
+                    print("Rejected: an amount is zero, negative or not a whole number")
+                    continue
+                utxo_set = build_utxo_set(state["blocks"])
+                tx, msg = create_unstake_tx(utxo_set, state["pending"], owner_addr, owner_priv, amount)
+                if tx:
+                    state["pending"].append(tx)
+                    save_state(state, chain_path)
+                    print(f"Unstake added to waiting list. tx_id: {tx['id']}")
+                else:
+                    print(msg)
+
+        elif choice == "7":
+            show_pending(state["pending"], wallet)
+
+        elif choice == "8":
+            block, msg = create_block(state, wallet)
+            if block:
+                save_state(state, chain_path)
+                print(f"Block #{block['header']['index']} created by {format_label(wallet, block['header']['validator'])}!")
+                print("Hash:", block["hash"])
+                print("Transactions:", len(block["transactions"]))
+            else:
+                print(msg)
+
+        elif choice == "9":
+            valid, message = verify_chain(state["blocks"])
+            print(message)
+
+        elif choice == "10":
+            raw_idx = input(f"Block number (0..{len(state['blocks']) - 1}): ").strip()
+            try:
+                idx = int(raw_idx)
+                if idx < 0 or idx >= len(state["blocks"]):
+                    raise IndexError
+                show_block(state["blocks"][idx], wallet)
+            except (ValueError, IndexError):
+                print("Invalid block number.")
+
+        elif choice == "11":
+            tx_query = input("Enter full transaction ID (or unique prefix): ").strip()
+            tx, b_idx, status = find_tx_by_id(state, tx_query)
+            if tx:
+                show_transaction_detail(tx, b_idx, status, wallet)
+            else:
+                print("Transaction not found.")
+
+        elif choice == "12":
+            try:
+                b_idx = int(input(f"Block number (0..{len(state['blocks']) - 1}): ").strip())
+                block = state["blocks"][b_idx]
+                records = [canonical_json(t) for t in block["transactions"]]
+                for i, t in enumerate(block["transactions"], 1):
+                    print(f"  {i}. [{t['type']}] {t['id'][:16]}...")
+                tx_idx = int(input("Transaction index (starting from 1): ").strip()) - 1
+                proof = merkle_proof(records, tx_idx)
+                ok = verify_merkle_proof(records[tx_idx], proof, block["header"]["merkle_root"])
+                print("Merkle proof:", proof)
+                print("Merkle proof valid:", ok)
+            except (ValueError, IndexError):
+                print("Invalid block or transaction index.")
+
+        elif choice == "13":
+            show_signature_demo(wallet)
+
+        elif choice == "0":
+            print("Goodbye.")
+            break
+
+        else:
+            print("Unknown option.")
+
+
+if __name__ == "__main__":
+    main()
