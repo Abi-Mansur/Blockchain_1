@@ -29,6 +29,21 @@
         "bek -> fog: 80"
       ],
       "hash": "00424dd4598e956067f0ac274eb545cf9a82a75ca59aeaf2cc60a9eb1f6523e7"
+    },
+    {
+      "header": {
+        "index": 2,
+        "timestamp": "2026-12-26T08:39:16.331465+00:00",
+        "previous_hash": "00424dd4598e956067f0ac274eb545cf9a82a75ca59aeaf2cc60a9eb1f6523e7",
+        "merkle_root": "e2d38ff59989412334156b58a47965e6149236236ec36c2b50341e8be094b344",
+        "miner": "gans",
+        "nonce": 83
+      },
+      "records": [
+        "reward -> gans: 50",
+        "bob -> ally: 200"
+      ],
+      "hash": "00c7ba3c7d6546d20fae107df7be78947e2de19b0a464468f41847daa5700121"
     }
   ],
   "pending": []
